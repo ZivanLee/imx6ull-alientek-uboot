@@ -13,7 +13,7 @@ NAME =
 # expect to learn how to build the kernel reading this file.
 
 $(if $(filter __%, $(MAKECMDGOALS)), \
-	$(error targets prefixed with '__' are only for internal use))
+	$(error targets prefixed with '__' are only for internal use))  		#如果make开头是__的目标，就报错
 
 # That's our default target when none is given on the command line
 PHONY := __all
@@ -134,7 +134,7 @@ endif
 ifneq ($(KBUILD_OUTPUT),)
 # Make's built-in functions such as $(abspath ...), $(realpath ...) cannot
 # expand a shell special character '~'. We use a somewhat tedious way here.
-abs_objtree := $(shell mkdir -p $(KBUILD_OUTPUT) && cd $(KBUILD_OUTPUT) && pwd)
+abs_objtree := $(shell mkdir -p $(KBUILD_OUTPUT) && cd $(KBUILD_OUTPUT) && pwd)		#如果指定了位置，这个变量是指定的路径
 $(if $(abs_objtree),, \
      $(error failed to create output directory "$(KBUILD_OUTPUT)"))
 
@@ -152,7 +152,7 @@ need-sub-make := 1
 endif
 
 this-makefile := $(lastword $(MAKEFILE_LIST))
-abs_srctree := $(realpath $(dir $(this-makefile)))
+abs_srctree := $(realpath $(dir $(this-makefile)))		#取绝对路径
 
 ifneq ($(words $(subst :, ,$(abs_srctree))), 1)
 $(error source directory cannot contain spaces or colons)
