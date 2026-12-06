@@ -134,7 +134,8 @@ endif
 ifneq ($(KBUILD_OUTPUT),)
 # Make's built-in functions such as $(abspath ...), $(realpath ...) cannot
 # expand a shell special character '~'. We use a somewhat tedious way here.
-abs_objtree := $(shell mkdir -p $(KBUILD_OUTPUT) && cd $(KBUILD_OUTPUT) && pwd)		#如果指定了位置，这个变量是指定的路径
+#如果指定了位置，这个变量是指定的路径
+abs_objtree := $(shell mkdir -p $(KBUILD_OUTPUT) && cd $(KBUILD_OUTPUT) && pwd)
 $(if $(abs_objtree),, \
      $(error failed to create output directory "$(KBUILD_OUTPUT)"))
 
@@ -152,7 +153,8 @@ need-sub-make := 1
 endif
 
 this-makefile := $(lastword $(MAKEFILE_LIST))
-abs_srctree := $(realpath $(dir $(this-makefile)))		#取绝对路径
+#取绝对路径
+abs_srctree := $(realpath $(dir $(this-makefile)))
 
 ifneq ($(words $(subst :, ,$(abs_srctree))), 1)
 $(error source directory cannot contain spaces or colons)
@@ -246,6 +248,9 @@ else ifeq ("riscv64", $(MK_ARCH))
 endif
 undefine MK_ARCH
 
+
+ARCH ?= arm
+CROSS_COMPILE ?= arm-linux-gnueabihf-
 # Call a source code checker (by default, "sparse") as part of the
 # C compilation.
 #

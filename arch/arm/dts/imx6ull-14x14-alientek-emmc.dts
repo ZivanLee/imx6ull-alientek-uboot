@@ -1,0 +1,36 @@
+#include "imx6ull-14x14-evk-emmc.dts"
+
+
+
+&ethphy0 {
+	compatible = "ethernet-phy-ieee802.3-c22";
+	/delete-property/ micrel,led-mode;
+	reset-gpios = <&gpio5 7 GPIO_ACTIVE_LOW>;
+	reset-assert-us = <10000>;
+	reset-deassert-us = <150000>;
+};
+
+&ethphy1 {
+	compatible = "ethernet-phy-ieee802.3-c22";
+	/delete-property/ micrel,led-mode;
+	reset-gpios = <&gpio5 8 GPIO_ACTIVE_LOW>;
+	reset-assert-us = <10000>;
+	reset-deassert-us = <150000>;
+};
+
+&fec2 {
+	pinctrl-0 = <&pinctrl_enet2 &pinctrl_alientek_enet_reset>;
+};
+
+&iomuxc_snvs {
+	pinctrl_alientek_enet_reset: enet-reset-grp {
+		fsl,pins = <
+			MX6ULL_PAD_SNVS_TAMPER7__GPIO5_IO07 0x10b0
+			MX6ULL_PAD_SNVS_TAMPER8__GPIO5_IO08 0x10b0
+		>;
+	};
+};
+
+&{/spi-4} {
+	status = "disabled";
+};

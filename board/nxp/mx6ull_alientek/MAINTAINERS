@@ -1,0 +1,7 @@
+MX6ULLALIENTEK BOARD
+M:	Zivan Lee <zivanlee3@gmail.com>
+S:	Maintained
+F:	board/nxp/mx6ull_alientek/
+F:	include/configs/mx6ull_alientek.h
+F:	configs/mx6ull_alientek_emmc_defconfig
+
