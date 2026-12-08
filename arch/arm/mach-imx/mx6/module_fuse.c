@@ -312,6 +312,9 @@ add_status:
 		int ret = 0;
 		int nodeoff = fdt_node_offset_by_compatible(blob, -1, "fsl,imx28-dcp");
 
+		if(nodeoff == -FDT_ERR_NOTFOUND)
+			nodeoff = fdt_node_offset_by_compatible(blob, -1, "fsl,imx6sl-dcp");
+
 		if (nodeoff < 0) {
 			printf("node to update the SoC serial number is not found.\n");
 			return nodeoff;
